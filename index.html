@@ -1,1 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunidade DevJunior - O Hub de Aprendizado e Evolução para Desenvolvedores Iniciantes. Registre seu progresso, mostre seus projetos e cresça na carreira.">
+  <title>Comunidade DevJunior - Guia do Usuário e Atualizações</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-main: #060814;
+      --bg-card: rgba(17, 24, 39, 0.6);
+      --bg-card-hover: rgba(31, 41, 55, 0.8);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.4);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --accent: #d946ef;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Glowing Background Blobs */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+      top: -350px;
+      right: -100px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.08) 0%, transparent 70%);
+      bottom: 20%;
+      left: -250px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Floating Glass Navbar */
+    header {
+      background: rgba(6, 8, 20, 0.7);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #a5b4fc 0%, #f472b6 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.2s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.02);
+    }
+
+    .nav-link {
+      color: var(--text-secondary) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.6rem 1.1rem !important;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary) !important;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 7rem 0 4rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to bottom, #ffffff 40%, #e2e8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 750px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.7;
+    }
+
+    .hero-badge {
+      background: rgba(99, 102, 241, 0.1);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Buttons */
+    .btn-premium {
+      border-radius: 12px;
+      padding: 0.8rem 1.8rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .btn-primary-gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border: none;
+      color: white;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5),
+                  0 0 15px rgba(217, 70, 239, 0.3);
+      color: white;
+    }
+
+    .btn-outline-glass {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-outline-glass:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--text-secondary);
+      transform: translateY(-1px);
+      color: var(--text-primary);
+    }
+
+    /* Cards */
+    .card-premium {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      color: var(--text-primary);
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-premium:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                  0 0 25px rgba(99, 102, 241, 0.1);
+      background: var(--bg-card-hover);
+    }
+
+    .card-premium-body {
+      padding: 2.2rem;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Section Styling */
+    .section-title-wrapper {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      color: var(--primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    /* Interactive Calculator Widget */
+    .calculator-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(6, 8, 20, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+                  0 0 40px rgba(99, 102, 241, 0.05);
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      background-color: rgba(6, 8, 20, 0.6);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary) !important;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      background-color: rgba(6, 8, 20, 0.9);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+      outline: none;
+    }
+
+    .score-display-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .score-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: white;
+      font-family: var(--font-mono);
+      letter-spacing: -0.04em;
+    }
+
+    .patent-badge {
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 1rem;
+      display: inline-block;
+    }
+
+    /* Patentes */
+    .badge-aprendiz { background-color: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .badge-builder { background-color: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .badge-pro { background-color: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-lenda { background-color: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    /* Subscription Tiers */
+    .sub-card {
+      background: rgba(17, 24, 39, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sub-card.popular {
+      background: rgba(31, 41, 55, 0.6);
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+      position: relative;
+    }
+
+    .sub-card.popular::before {
+      content: 'MAIS RELEVANTE';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    .sub-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .sub-card.popular:hover {
+      border-color: var(--accent);
+      box-shadow: 0 15px 40px rgba(217, 70, 239, 0.2);
+    }
+
+    .sub-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      margin: 1rem 0;
+    }
+
+    .sub-price span {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .sub-features {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+      text-align: left;
+    }
+
+    .sub-features li {
+      margin-bottom: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sub-features li i {
+      color: var(--success);
+      font-size: 1rem;
+    }
+
+    .sub-shimmer {
+      font-weight: 800;
+      background-size: 200% auto;
+      animation: subShimmer 3s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes subShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sub-apoiador { background-image: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #fcd34d 100%); }
+    .sub-vip { background-image: linear-gradient(135deg, #22d3ee 0%, #06b6d4 50%, #d946ef 100%); }
+    .sub-patrocinador { background-image: linear-gradient(135deg, #f472b6 0%, #fbbf24 50%, #38bdf8 100%); }
+
+    /* Changelog / Roadmap */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-left: 1rem;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--bg-main);
+      border: 3px solid var(--primary);
+      border-radius: 50px;
+      left: -2.55rem;
+      top: 0.25rem;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .timeline-item.minor::before {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(217, 70, 239, 0.2);
+    }
+
+    .timeline-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .timeline-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* List / Guides details */
+    .guide-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .guide-list li::before {
+      content: '\f058';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 4rem 0;
+      background: #03050c;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+      .calculator-card {
+        padding: 1.5rem;
+      }
+      .timeline {
+        padding-left: 1.5rem;
+        margin-left: 0.5rem;
+      }
+      .timeline-item::before {
+        left: -2.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#top">#Comunidade DevJunior</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-2">
+            <li class="nav-item"><a class="nav-link active" href="#top">Apresentação</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Módulos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gamification">Gamificação</a></li>
+            <li class="nav-item"><a class="nav-link" href="#subscriptions">Assinaturas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#changelog">Atualizações & Guias</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fa-solid fa-rocket animate-bounce"></i> Versão 2.0.0 — Notas & Guias
+      </div>
+      <h1 class="hero-title">Compartilhe Código,<br>Aprenda Junto.</h1>
+      <p class="hero-subtitle">
+        O guia oficial da <strong>Comunidade DevJunior</strong>. Entenda como funciona o feed de aprendizados diários, simule sua pontuação no ranking de relevância e conheça as vantagens de apoiar a nossa rede técnica.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#features" class="btn-premium btn-primary-gradient d-inline-flex align-items-center gap-2">
+          Conhecer Módulos <i class="fa-solid fa-arrow-down"></i>
+        </a>
+        <a href="#changelog" class="btn-premium btn-outline-glass">
+          Ver Notas de Atualização
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5" id="features">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">Navegue pelas ferramentas</span>
+        <h2 class="section-title">O que a plataforma oferece?</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-newspaper"></i></div>
+              <h3 class="feature-title">Feed de Aprendizados</h3>
+              <p class="feature-desc">
+                Um micro-blog focado em evolução. O feed de publicações exibe apenas resumos inteligentes (`Excerpts`) de 180 caracteres para manter a leitura leve. O post completo, com formatações ricas em Markdown e anexos de fotos/vídeos locais, é carregado apenas ao clicar no detalhe.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-folder-open"></i></div>
+              <h3 class="feature-title">Vitrine de Projetos</h3>
+              <p class="feature-desc">
+                Publique seus projetos, insira links de deploy oficial e repositório no GitHub. Escreva a documentação completa usando Markdown. O layout de grade responsivo destaca suas habilidades de forma limpa e otimizada para quem visita o seu portfólio.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
+              <h3 class="feature-title">Discussões em 2 Níveis</h3>
+              <p class="feature-desc">
+                Faça perguntas ou responda comentários de forma recuada. Conta com edição inline rápida direto na tela. Criadores de projetos contam com o selo *Creator Like* para curtir e destacar feedbacks e sugestões técnicas de alto valor no seu projeto.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3 class="feature-title">Segurança Integrada</h3>
+              <p class="feature-desc">
+                Proteção nativa nas discussões e postagens. A filtragem activa de marcações previne ataques XSS, desabilitando a execução de códigos injetados e reprocessando de forma segura apenas mídias do YouTube e links diretos de imagens/vídeos.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 5 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-crown"></i></div>
+              <h3 class="feature-title">Assinaturas e Destacamento</h3>
+              <p class="feature-desc">
+                Apoiadores ganham personalização neon exclusiva nos perfis, nomes cintilantes em gradiente, liberação de indexação de links de portfólio para motores de busca (vantagem de SEO) e destaque de projetos no topo da vitrine.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 6 -->
+        <div class="col-md-4">
+          <div class="card-premium">
+            <div class="card-premium-body">
+              <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <h3 class="feature-title">Rankings e Leaderboards</h3>
+              <p class="feature-desc">
+                Sistema que calcula a constância de postagem semanal e os apoios recebidos para posicionar os usuários. O topo do ranking exibe pódios estilizados em Ouro, Prata e Bronze para reconhecer os membros mais ativos do ecossistema.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gamification & Calculator Section -->
+  <section class="py-5 bg-black bg-opacity-20" id="gamification">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">Engajamento e Conquistas</span>
+        <h2 class="section-title">Como funciona a Gamificação?</h2>
+      </div>
+
+      <div class="calculator-card mb-5">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <h3 class="mb-4 text-white" style="font-weight: 700;">Simulador de Patente</h3>
+            <p class="text-secondary mb-4" style="line-height: 1.7;">
+              Use o simulador abaixo para prever sua pontuação com base nas regras dinâmicas de engajamento do leaderboard:
+            </p>
+            
+            <div class="p-3 mb-4 rounded border text-monospace" style="background: rgba(255, 255, 255, 0.02); border-color: var(--border-color); font-family: var(--font-mono); font-size: 0.9rem;">
+              <strong>Pontuação Total</strong> = (Curtidas Recebidas &times; 10) + (Publicações Semanais &times; 15) + Pontos Bônus
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="input-likes" class="form-label">Apoios/Curtidas Recebidas</label>
+                <input type="number" id="input-likes" class="form-control" value="12" min="0">
+                <span class="text-muted" style="font-size: 0.78rem;">Cada apoio em posts ou projetos vale 10 pontos.</span>
+              </div>
+              <div class="col-sm-6">
+                <label for="input-posts" class="form-label">Publicações Semanais (máx. 5)</label>
+                <input type="number" id="input-posts" class="form-control" value="3" min="0" max="10">
+                <span class="text-muted" style="font-size: 0.78rem;">Cada post vale 15 pontos. Limite anti-spam de 5 posts.</span>
+              </div>
+              <div class="col-12">
+                <label for="input-bonus" class="form-label">Pontos Bônus (Staff ou Plano Premium)</label>
+                <input type="number" id="input-bonus" class="form-control" value="50">
+                <span class="text-muted" style="font-size: 0.78rem;">Pontuações extras dadas pela moderação por feedbacks produtivos ou pacotes de assinatura.</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-5">
+            <div class="score-display-box">
+              <h4 class="text-secondary mb-2" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;">Simulação do Score</h4>
+              <div class="score-number" id="total-score">215</div>
+              <div class="text-secondary mt-1">Pontos Acumulados</div>
+              
+              <div class="patent-badge" id="patent-badge">Dev Pro</div>
+              <div class="text-muted mt-3" style="font-size: 0.82rem; text-align: center; max-width: 280px;" id="patent-desc">
+                Membro de destaque com participação frequente e feedbacks produtivos.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patents explanation grid -->
+      <h3 class="text-center mb-4 text-white" style="font-weight: 700;">Níveis de Patente</h3>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card-premium">
+            <div class="card-premium-body text-center">
+              <span class="patent-badge badge-aprendiz mb-3">Dev Aprendiz</span>
+              <h4 class="h6 text-white mb-2">Menos de 50 pontos</h4>
+              <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                Membro novato, iniciando o registro de suas lições e interagindo com posts.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card-premium">
+            <div class="card-premium-body text-center">
+              <span class="patent-badge badge-builder mb-3">Dev Code Builder</span>
+              <h4 class="h6 text-white mb-2">50 a 199 pontos</h4>
+              <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                Desenvolvedor com presença constante, publicações frequentes e projetos em exibição.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card-premium">
+            <div class="card-premium-body text-center">
+              <span class="patent-badge badge-pro mb-3">Dev Pro</span>
+              <h4 class="h6 text-white mb-2">200 a 499 pontos</h4>
+              <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                Membro de referência. Participa ativamente e gera discussões produtivas e apoios mútuos.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card-premium">
+            <div class="card-premium-body text-center">
+              <span class="patent-badge badge-lenda mb-3">Dev Lenda</span>
+              <h4 class="h6 text-white mb-2">500+ pontos</h4>
+              <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                Destaque absoluto da comunidade, ajudando de forma ativa na solução de dúvidas e evoluções técnicas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Subscriptions Section -->
+  <section class="py-5" id="subscriptions">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">Apoie a Comunidade</span>
+        <h2 class="section-title">Planos Premium & Benefícios</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Tier 1 -->
+        <div class="col-md-4">
+          <div class="sub-card">
+            <div>
+              <span class="sub-shimmer sub-apoiador">DEV APOIADOR</span>
+              <div class="sub-price">R$ 9,90 <span>/mês</span></div>
+              <ul class="sub-features">
+                <li><i class="fa-solid fa-circle-check"></i> +150 pontos no Ranking</li>
+                <li><i class="fa-solid fa-circle-check"></i> Selo de Apoiador no Perfil</li>
+                <li><i class="fa-solid fa-circle-check"></i> Borda Neon estilizada no card</li>
+                <li><i class="fa-solid fa-circle-check"></i> Links externos (nofollow)</li>
+              </ul>
+            </div>
+            <div class="text-muted" style="font-size: 0.85rem;">Ajuda a manter a infraestrutura da plataforma ativa.</div>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="col-md-4">
+          <div class="sub-card popular">
+            <div>
+              <span class="sub-shimmer sub-vip">DEV VIP</span>
+              <div class="sub-price">R$ 24,90 <span>/mês</span></div>
+              <ul class="sub-features">
+                <li><i class="fa-solid fa-circle-check"></i> +500 pontos no Ranking</li>
+                <li><i class="fa-solid fa-circle-check"></i> Selo VIP especial no perfil</li>
+                <li><i class="fa-solid fa-circle-check"></i> Nome em Ciano Cintilante</li>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>Links Dofollow</strong> (Indexa no Google)</li>
+              </ul>
+            </div>
+            <div class="text-muted" style="font-size: 0.85rem;">Fortalece seu SEO pessoal com links de portfólio.</div>
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="col-md-4">
+          <div class="sub-card">
+            <div>
+              <span class="sub-shimmer sub-patrocinador">DEV PATROCINADOR</span>
+              <div class="sub-price">R$ 49,90 <span>/mês</span></div>
+              <ul class="sub-features">
+                <li><i class="fa-solid fa-circle-check"></i> +1200 pontos no Ranking</li>
+                <li><i class="fa-solid fa-circle-check"></i> Selo de Patrocinador no Perfil</li>
+                <li><i class="fa-solid fa-circle-check"></i> Nome em Ouro Cintilante</li>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>Links Dofollow</strong> para SEO</li>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>Projetos Fixados (Pinned)</strong> no topo</li>
+              </ul>
+            </div>
+            <div class="text-muted" style="font-size: 0.85rem;">Máxima visibilidade para seus projetos e trabalhos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Changelog & Guide Section -->
+  <section class="py-5 bg-black bg-opacity-20" id="changelog">
+    <div class="container">
+      <div class="row g-5">
+        
+        <!-- Timeline Section -->
+        <div class="col-lg-7">
+          <div class="section-title-wrapper text-start mb-4">
+            <span class="section-tag">Notas de Atualizações</span>
+            <h2 class="section-title h3" style="color: white;">Histórico de Melhorias</h2>
+          </div>
+          
+          <div class="timeline">
+            <!-- V2.0.0 -->
+            <div class="timeline-item">
+              <span class="timeline-badge bg-primary text-white">v2.0.0</span>
+              <h4 class="timeline-title">Foco na Leitura e Edição de Publicações</h4>
+              <p class="timeline-desc">
+                <strong>Otimização do Feed:</strong> As postagens da página inicial passam a exibir apenas os primeiros 180 caracteres (Excerpts). Anexos de fotos ou vídeos e conteúdos inteiros em Markdown são preservados exclusivamente para a tela de detalhes do post.<br>
+                <strong>Editor de Posts:</strong> Lançado o editor completo para posts e anexos, possibilitando ao autor e à moderação alterar categorias, editar textos e excluir anexos locais individualmente.<br>
+                <strong>Visualizador de Mídias Inteligente:</strong> Correção no redimensionamento de imagens no feed e detalhes de postagem, exibindo-as sem cortes nas laterais ou distorções no aspect-ratio.
+              </p>
+            </div>
+            
+            <!-- V1.5.0 -->
+            <div class="timeline-item minor">
+              <span class="timeline-badge bg-secondary text-white">v1.5.0</span>
+              <h4 class="timeline-title">Discussões Aninhadas e Destaque de Projetos</h4>
+              <p class="timeline-desc">
+                <strong>Respostas Hierárquicas:</strong> Comentários passam a suportar dois níveis de profundidade (respostas aninhadas e recuadas), otimizando a organização visual de dúvidas.<br>
+                <strong>Edição Inline de Comentários:</strong> Possibilidade de editar o texto de um comentário diretamente na tela sem recarregar a página.<br>
+                <strong>Creator Like:</strong> Os autores de projetos agora podem destacar comentários que trouxeram feedbacks, ideias ou ajuda técnica relevante com uma insígnia de destaque.
+              </p>
+            </div>
+
+            <!-- V1.0.0 -->
+            <div class="timeline-item minor">
+              <span class="timeline-badge bg-secondary text-white">v1.0.0</span>
+              <h4 class="timeline-title">Lançamento da Plataforma</h4>
+              <p class="timeline-desc">
+                Estruturação do feed principal de micro-blogs, vitrine de portfólios com links para deploy e repositórios, perfis customizados dos desenvolvedores iniciantes, e o ranking automatizado de pontuação por relevância e constância.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide Section -->
+        <div class="col-lg-5">
+          <div class="section-title-wrapper text-start mb-4">
+            <span class="section-tag">Diretrizes da Rede</span>
+            <h2 class="section-title h3" style="color: white;">Manual do Usuário</h2>
+          </div>
+
+          <div class="guide-card">
+            <h4 class="h6 text-white mb-3"><i class="fa-solid fa-scale-balanced me-2 text-primary"></i> Guia de Boas Práticas</h4>
+            <ul class="guide-list">
+              <li>
+                <strong>Documente seus aprendizados diários:</strong> Escreva um breve resumo contendo a tecnologia utilizada, a lição aprendida e os desafios superados no dia.
+              </li>
+              <li>
+                <strong>Respeite as Regras de Spam no Ranking:</strong> As publicações semanais geram 15 pontos adicionais no score geral. Escrever posts irrelevantes apenas para forçar pontos acima do limite de 5 publicações não é produtivo e pode gerar moderação no ranking.
+              </li>
+              <li>
+                <strong>Forneça Feedbacks Construtivos:</strong> Ao navegar pela vitrine de projetos, utilize os comentários para sugerir melhorias de código, otimizações de UI/UX ou relatar bugs de maneira profissional e empática.
+              </li>
+              <li>
+                <strong>Valorize o Conhecimento Prático:</strong> Incentive outros membros curtindo posts relevantes e destacando respostas que de fato trouxeram novas ideias para os seus projetos.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p class="mb-2">A <strong>Comunidade DevJunior</strong> é um ecossistema focado no aprendizado prático e colaborativo.</p>
+      <p class="mb-0 text-muted">&copy; 2026 <strong>Comunidade DevJunior</strong>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Interactive Score Calculator JS -->
+  <script>
+    const inputLikes = document.getElementById('input-likes');
+    const inputPosts = document.getElementById('input-posts');
+    const inputBonus = document.getElementById('input-bonus');
+    const totalScoreEl = document.getElementById('total-score');
+    const patentBadgeEl = document.getElementById('patent-badge');
+    const patentDescEl = document.getElementById('patent-desc');
+
+    function calculateScore() {
+      const likes = parseInt(inputLikes.value) || 0;
+      const posts = parseInt(inputPosts.value) || 0;
+      const bonus = parseInt(inputBonus.value) || 0;
+
+      // Limit frequency points to maximum of 5 posts
+      const frequencyPoints = Math.min(posts, 5) * 15;
+      const totalScore = (likes * 10) + frequencyPoints + bonus;
+
+      totalScoreEl.textContent = totalScore;
+
+      // Determine patent and badge classes
+      let patentName = '';
+      let badgeClass = '';
+      let patentDesc = '';
+
+      if (totalScore < 50) {
+        patentName = 'Dev Aprendiz';
+        badgeClass = 'badge-aprendiz';
+        patentDesc = 'Iniciante na plataforma, registrando seus primeiros códigos e aprendizados.';
+      } else if (totalScore < 200) {
+        patentName = 'Dev Code Builder';
+        badgeClass = 'badge-builder';
+        patentDesc = 'Desenvolvedor em evolução que já demonstra constância e presença nas discussões.';
+      } else if (totalScore < 500) {
+        patentName = 'Dev Pro';
+        badgeClass = 'badge-pro';
+        patentDesc = 'Membro de destaque com participação frequente e feedbacks produtivos.';
+      } else {
+        patentName = 'Dev Lenda';
+        badgeClass = 'badge-lenda';
+        patentDesc = 'Referência na plataforma com alto nível de contribuição, ajuda técnica e projetos consolidados.';
+      }
+
+      patentBadgeEl.textContent = patentName;
+      patentBadgeEl.className = 'patent-badge ' + badgeClass;
+      patentDescEl.textContent = patentDesc;
+    }
+
+    inputLikes.addEventListener('input', calculateScore);
+    inputPosts.addEventListener('input', calculateScore);
+    inputBonus.addEventListener('input', calculateScore);
+
+    // Initial calculation
+    calculateScore();
+  </script>
+</body>
+</html>
